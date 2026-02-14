@@ -1,0 +1,87 @@
+body {
+    background: #ffe6f2;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+h1 {
+    text-align: center;
+    padding: 30px;
+    color: #ff3366;
+}
+
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: auto;
+}
+
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 6px;
+    background-color: #ff3366;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -3px;
+}
+
+.container {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+}
+
+.container.left {
+    left: 0;
+}
+
+.container.right {
+    left: 50%;
+}
+
+.content {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+
+.content:hover {
+    transform: scale(1.05);
+}
+
+/* Hearts animation */
+.hearts::before,
+.hearts::after {
+    content: "❤️";
+    position: fixed;
+    font-size: 30px;
+    animation: float 10s infinite linear;
+}
+
+.hearts::after {
+    left: 80%;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% { top: 100%; opacity: 1; }
+    100% { top: -10%; opacity: 0; }
+}
+
+/* Responsive */
+@media screen and (max-width: 600px) {
+    .container {
+        width: 100%;
+        left: 0 !important;
+    }
+
+    .timeline::after {
+        left: 20px;
+    }
+}
